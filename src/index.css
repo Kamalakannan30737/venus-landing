@@ -1,0 +1,168 @@
+body {
+  margin: 0;
+  overflow-x: hidden;
+}
+
+.hero {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  padding: 0 !important;
+}
+
+/* IMAGE */
+.hero-slider {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-image {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* OVERLAY */
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+
+  background: linear-gradient(
+    to left,
+    rgba(0,0,0,0.75) 0%,   /* dark near text */
+    rgba(0,0,0,0.4) 30%,
+    rgba(0,0,0,0.1) 60%,
+    rgba(0,0,0,0) 100%
+  );
+}
+
+.hero-shade {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 80%;   /* only bottom area */
+
+  z-index: 3;
+  pointer-events: none;
+
+  /* 🔥 SMOOTH FADE (NO BOX) */
+  background: linear-gradient(
+    to top,
+    rgba(0,0,0,0.85) 0%,
+    rgba(0,0,0,0.55) 25%,
+    rgba(0,0,0,0.25) 50%,
+    rgba(0,0,0,0.1) 70%,
+    transparent 100%
+  );
+}
+
+/* TEXT POSITION → BOTTOM RIGHT */
+.hero-content {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  left: 0;
+  z-index: 5;
+  height: 100%;
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+  padding: 80px;
+}
+
+/* TEXT BLOCK */
+.hero-text {
+  position: relative;
+  
+  color: white;
+  text-align: right;
+}
+
+
+/* TITLE */
+.hero-text h1 {
+  font-size: 40px;
+  line-height: 1.2;
+  margin-bottom: 10px;
+  color: #ff7b00;
+  text-shadow:
+    0 2px 10px rgba(0,0,0,0.6),
+    0 8px 30px rgba(0,0,0,0.8);
+}
+
+/* DESC */
+.hero-text p {
+  font-size: 16px;
+  color: #ddd;
+  margin-bottom: 25px;
+  margin-left: 20px;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+}
+
+/* 🔥 BUTTON */
+.hero-btn {
+  position: relative;
+  padding: 12px 28px;
+  border: 1px solid white;
+  background: transparent;
+  color: white;
+  display: inline-block;
+  margin-top: 20px;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+/* PREMIUM SLIDE FILL */
+.hero-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: white;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s ease;
+  z-index: -1;
+}
+
+.hero-btn:hover::before {
+  transform: scaleX(1);
+}
+
+.hero-btn:hover {
+  color: black;
+}
+
+
+/* 📱 MOBILE */
+@media (max-width: 768px) {
+  .hero-content {
+    padding: 90px 20px ;
+    justify-content: center;
+    align-items: flex-end;
+    
+  }
+
+  .hero-text {
+    text-align: center;
+    max-width: 100%;
+  }
+
+  .hero-text h1 {
+    font-size: 32px;
+    line-height: 1.2;
+   
+    margin: 0 auto;
+  }
+
+  .hero-text p {
+    font-size: 20px;
+    line-height: 1.4;
+   
+    margin: 10px auto 0;
+  }
+
+}
